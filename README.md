@@ -1,0 +1,1 @@
+This is a java full stack web application built using Spring Boot and ReactJS, the application is e-commerce platform for buying and selling home made craft items connecting the local artisans to the world market. 
