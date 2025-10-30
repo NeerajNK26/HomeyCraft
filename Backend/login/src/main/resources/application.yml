@@ -1,0 +1,19 @@
+spring:
+ application:
+  name: login
+ datasource:
+  driverClassName: com.mysql.cj.jdbc.Driver
+  username: root
+  password: root
+  url: jdbc:mysql://:3306/AuthDB?createDatabaseIfNotExist=true
+ cloud:
+  config: 
+   enabled: false
+
+ jpa: 
+  hibernate: 
+   ddlAuto: update
+  show-sql: true
+
+server: 
+ port: 9100

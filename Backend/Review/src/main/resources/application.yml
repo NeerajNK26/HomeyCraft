@@ -1,0 +1,15 @@
+spring: 
+    application:
+        name: Review
+    data: 
+      mongodb: 
+        uri: mongodb://localhost:27017/Reviewdb
+    autoconfigure:
+        exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+    cloud:
+        config: 
+            import-check: 
+                enabled: false
+
+server: 
+    port: 9500

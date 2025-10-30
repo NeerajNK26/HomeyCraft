@@ -1,0 +1,38 @@
+spring:
+ application:
+  name: order-service
+ data:
+    mongodb:
+      uri: mongodb://localhost:27017/OrderDB
+      database: OrderDB      
+ cloud:
+    config:
+      enabled: false
+ config: 
+    import: optional:configuration
+
+  
+#razorpay:
+# api:
+#    base-url: https://api.razorpay.com/v1  # Base URL for Razorpay API
+#    orders: ${razorpay.api.base-url}/orders  # URL for creating orders
+#    payments: ${razorpay.api.base-url}/payments  # URL for fetching payment details
+#    webhooks: ${razorpay.api.base-url}/webhooks  # URL for handling webhooks
+# key_id: rzp_test_SQuXc5eembdWTP
+# key_secret: hPENXFGsA04PmvMdUyJ6FpSs
+
+
+mail:
+    host: smtp.gmail.com
+    port: 587
+    username: homeycraft111@gmail.com
+    password: pqde xkqn djhp dgly
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  
+server:
+  port: 9300

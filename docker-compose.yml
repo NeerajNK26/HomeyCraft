@@ -1,0 +1,89 @@
+version: "3"
+services:
+  eureka-server:
+    image: eureka-server.jar:latest
+    build:
+      context: ./Backend/HomeCraftEurekaServer
+    ports:
+      - "8761:8761"
+    networks:
+      - spring-net
+ 
+  api-gateway:
+    image: api-gateway.jar:latest
+    build:
+      context: ./Backend/HomeyCraftGateway
+    ports:
+      - "10000:10000"
+    depends_on:
+      - eureka-server
+    networks:
+      - spring-net
+ 
+  login-service:
+    image: login-service.jar:latest
+    build:
+      context: ./Backend/login
+    ports:
+      - "9100:9100"
+    depends_on:
+      - eureka-server
+    networks:
+      - spring-net
+ 
+  cart-service:
+    image: cart-service.jar:latest
+    build:
+      context: ./Backend/Cart-Service-module
+    ports:
+      - "9200:9200"
+    depends_on:
+      - eureka-server
+    networks:
+      - spring-net
+ 
+  order-service:
+    image: order-service.jar:latest
+    build:
+      context: ./Backend/Order-Service-module
+    ports:
+      - "9300:9300"
+    depends_on:
+      - eureka-server
+    networks:
+      - spring-net
+
+  review-service:
+    image: review-service.jar:latest
+    build:
+      context: ./Backend/Review
+    ports:
+      - "9500:9500"
+    depends_on:
+      - eureka-server
+    networks:
+      - spring-net
+ 
+  product-service:
+    image: product-service.jar:latest
+    build:
+      context: ./Backend/product-dashboard
+    ports:
+      - "9000:9000"
+    depends_on:
+      - eureka-server
+    networks:
+      - spring-net
+
+  frontend:
+    image: frontend:latest
+    build:
+      context: ./Frontend/Homey Craft
+    ports:
+      - "3000:3000"
+    networks:
+      - spring-net
+ 
+networks:
+  spring-net:
+    driver: bridge

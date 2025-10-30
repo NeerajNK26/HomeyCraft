@@ -1,0 +1,16 @@
+ spring: 
+  application: 
+    name: HomeCraftEurekaServer
+    
+  cloud: 
+    config: 
+      enabled: false
+    
+eureka:
+  client: 
+    register-with-eureka: false
+    fetch-registry: false
+     
+server:
+  port: 8761
+

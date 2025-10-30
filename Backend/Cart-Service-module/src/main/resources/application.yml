@@ -1,0 +1,17 @@
+spring:
+ application:
+  name: cart-service
+ data:
+    mongodb:
+      uri: mongodb://localhost:27017/CartDB
+#      database: CartDB
+      
+ cloud:
+    config:
+      enabled: false
+# config: 
+#    import: optional:configuration
+    
+server:
+    port: 9200
+

@@ -1,0 +1,235 @@
+server:
+  port: 10000
+  
+spring :
+  application: 
+    name: HomeyCraftGateway
+    
+  cloud:
+    config:
+      enabled: false
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:3000"
+            allowedMethods: "GET,POST,PUT,DELETE"
+            allowedHeaders: "*"
+            allowCredentials: true
+        
+      routes[0]:        
+        id: Product-service
+        uri: http://localhost:9000/api/product/getOffers/**
+        predicates[0]: Path=/api/product/getOffers/**
+        
+      routes[1]:        
+        id: Product-service
+        uri: http://localhost:9000/api/protected/product/add/**
+        predicates[0]: Path=/api/protected/product/add/**
+        
+      routes[2]:        
+        id: Product-service
+        uri: http://localhost:9000/api/product/get
+        predicates[0]: Path=/api/product/get**
+      
+      routes[3]:        
+        id: Product-service
+        uri: http://localhost:9000/api/product/**
+        predicates[0]: Path=/api/product/**
+        
+      routes[4]:        
+        id: Product-service
+        uri: http://localhost:9000/api/protected/product/delete/**
+        predicates[0]: Path=/api/protected/product/delete/**
+        
+      routes[5]:        
+        id: Product-service
+        uri: http://localhost:9000/api/protected/product/update/**
+        predicates[0]: Path=/api/protected/product/update/**
+        
+      routes[6]:        
+        id: Product-service
+        uri: http://localhost:9000/api/protected/product/gets/**
+        predicates[0]: Path=/api/protected/product/gets/**
+        
+      routes[7]:        
+        id: Product-service
+        uri: http://localhost:9000/api/protected/category/add/**
+        predicates[0]: Path=/api/protected/category/add/**
+        
+      routes[8]:        
+        id: Product-service
+        uri: http://localhost:9000/api/protected/category/get
+        predicates[0]: Path=/api/protected/category/get
+        
+        
+      routes[9]:        
+        id: Product-service
+        uri: http://localhost:9000/api/protected/category/get/**
+        predicates[0]: Path=/api/protected/category/get/**
+        
+      routes[10]:        
+        id: Product-service
+        uri: http://localhost:9000/api/product/getp/**
+        predicates[0]: Path=/api/product/getp/**
+        
+      routes[11]:        
+        id: Product-service
+        uri: http://localhost:9000/api/protected/product/quantity/**
+        predicates[0]: Path=/api/protected/product/quantity/**
+        
+      routes[12]:        
+        id: login
+        uri: http://localhost:9100/api/v1/user/register/**
+        predicates[0]: Path=/api/v1/user/register**
+        
+      routes[13]:        
+        id: login
+        uri: http://localhost:9100/api/v1/user/login/**
+        predicates[0]: Path=/api/v1/user/login/**
+        
+      routes[14]:        
+        id: login
+        uri: http://localhost:9100/api/v1/seller/register/**
+        predicates[0]: Path=/api/v1/seller/register/**
+        
+      routes[15]:        
+        id: login
+        uri: http://localhost:9100/api/v1/seller/login/**
+        predicates[0]: Path=/api/v1/seller/login/**
+        
+      routes[16]:        
+        id: login
+        uri: http://localhost:9100/api/v1/user/get/**
+        predicates[0]: Path=/api/v1/user/get/**
+        
+      routes[17]:        
+        id: login
+        uri: http://localhost:9100/api/v1/seller/get/**
+        predicates[0]: Path=/api/v1/seller/get/**
+        
+      routes[18]:        
+        id: login
+        uri: http://localhost:9100/api/v1/user/update/password/**
+        predicates[0]: Path=/api/v1/user/update/password/**
+      
+      
+      routes[19]:        
+        id: login
+        uri: http://localhost:9100/api/v1/user/update/**
+        predicates[0]: Path=/api/v1/user/update/**
+        
+        
+      routes[20]:        
+        id: cart-service
+        uri: http://localhost:9200/cart/add/**
+        predicates[0]: Path=/cart/add/**
+      
+      routes[21]:        
+        id: cart-service
+        uri: http://localhost:9200/cart/user/total/**
+        predicates[0]: Path=/cart/user/total/**        
+        
+      routes[22]:        
+        id: cart-service
+        uri: http://localhost:9200/cart/user/**
+        predicates[0]: Path=/cart/user/**
+        
+      routes[23]:        
+        id: cart-service
+        uri: http://localhost:9200/cart/update/**
+        predicates[0]: Path=/cart/update/**
+        
+             
+        
+      routes[24]:        
+        id: cart-service
+        uri: http://localhost:9200/cart/remove/cartdata/**
+        predicates[0]: Path=/cart/remove/cartdata/**
+        
+      routes[25]:        
+        id: cart-service
+        uri: http://localhost:9200/cart/remove/**
+        predicates[0]: Path=/cart/remove/**
+        
+      routes[26]:        
+        id: order-service
+        uri: http://localhost:9300/orders/create/**
+        predicates[0]: Path=/orders/create/**
+        
+        
+      routes[27]:        
+        id: order-service
+        uri: http://localhost:9300/orders/get/**
+        predicates[0]: Path=/orders/get/**
+        
+      routes[28]:        
+        id: order-service
+        uri: http://localhost:9300/orders/success
+        predicates[0]: Path=/orders/success      
+        
+      routes[29]:         
+        id: order-service
+        uri: http://localhost:9300/orders/get/seller/**
+        predicates[0]: Path=/orders/get/seller/**
+        
+      routes[30]:        
+        id: order-service
+        uri: http://localhost:9300/orders/update/product-status/**
+        predicates[0]: Path=/orders/update/product-status/**
+        
+      routes[31]:        
+        id: order-service
+        uri: http://localhost:9300/orders/create/buynow/**
+        predicates[0]: Path=/orders/create/buynow/**
+        
+      routes[32]:        
+        id: Review
+        uri: http://localhost:9500/api/v1/review/add/**
+        predicates[0]: Path=/api/v1/review/add/**
+        
+      routes[33]:        
+        id: Review
+        uri: http://localhost:9500/api/v1/review/get/**
+        predicates[0]: Path=/api/v1/review/get/**
+        
+      routes[34]:        
+        id: Review
+        uri: http://localhost:9500/api/v1/review/get
+        predicates[0]: Path=/api/v1/review/get
+        
+      routes[35]:        
+        id: Review
+        uri: http://localhost:9500/api/v1/review/modify/**
+        predicates[0]: Path=/api/v1/review/modify/**
+        
+      routes[36]:        
+        id: Review
+        uri: http://localhost:9500/api/v1/review/delete/**
+        predicates[0]: Path=/api/v1/review/delete/**
+        
+      routes[37]:        
+        id: Review
+        uri: http://localhost:9500/api/v1/review/gets/**
+        predicates[0]: Path=/api/v1/review/gets/**
+         
+      
+      discovery:
+        locator:
+          enabled: true
+          
+          
+        lower-case-service-id: true    
+        
+        
+        
+eureka: 
+  client: 
+    service-url:
+      default-zone: http://localhost:8761/eureka  
+
+               
+
+
+    
+    

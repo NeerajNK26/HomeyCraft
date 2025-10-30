@@ -1,0 +1,64 @@
+.review-card {
+  width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: #f9f9f9;
+}
+
+.review-title {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 24px;
+  color: #333;
+}
+
+.form-label {
+  font-weight: bold;
+  color: #555;
+}
+
+.form-input {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 100%; /* Make the text box 100% width */
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #4d90fe;
+}
+
+.rating-stars {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.star-icon {
+  font-size: 30px;
+  color: #ff5758;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.star-icon:hover {
+  transform: scale(1.2);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-size: 18px;
+  background-color: #4d90fe;
+  border: none;
+}
+
+.submit-btn:hover {
+  background-color: #357ae8;
+}
